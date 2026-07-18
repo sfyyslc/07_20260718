@@ -1,0 +1,2197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduPlay Kids • Learn &amp; Play!</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&amp;family=Comic+Neue:wght@400;700&amp;display=swap');
+        
+        :root {
+            --primary: #6366F1;
+            --primary-dark: #4F46E5;
+            --accent: #FBBF24;
+            --green: #10B981;
+            --pink: #EC4899;
+            --sky: #0EA5E9;
+            --orange: #F97316;
+            --purple: #8B5CF6;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Fredoka', 'Comic Neue', system-ui, -apple-system, sans-serif;
+            background: linear-gradient(135deg, #F0F9FF 0%, #E0F2FE 100%);
+            min-height: 100vh;
+            color: #1E2937;
+            overflow-x: hidden;
+        }
+        
+        .header {
+            background: white;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 12px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--primary-dark);
+            text-decoration: none;
+        }
+        
+        .logo span {
+            background: linear-gradient(90deg, #6366F1, #8B5CF6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .nav-buttons {
+            display: flex;
+            gap: 8px;
+            background: #F8FAFC;
+            padding: 6px;
+            border-radius: 9999px;
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.05);
+        }
+        
+        .nav-btn {
+            padding: 10px 20px;
+            border: none;
+            background: transparent;
+            font-size: 15px;
+            font-weight: 600;
+            color: #64748B;
+            border-radius: 9999px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .nav-btn:hover {
+            background: white;
+            color: var(--primary-dark);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        .nav-btn.active {
+            background: white;
+            color: var(--primary-dark);
+            box-shadow: 0 2px 8px rgba(99, 102, 241, 0.2);
+            font-weight: 700;
+        }
+        
+        .playbank-badge {
+            background: linear-gradient(90deg, #10B981, #34D399);
+            color: white;
+            padding: 8px 18px;
+            border-radius: 9999px;
+            font-weight: 700;
+            font-size: 15px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+        
+        .playbank-badge:hover {
+            transform: scale(1.05);
+        }
+        
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 24px;
+        }
+        
+        .screen {
+            display: none;
+        }
+        
+        .screen.active {
+            display: block;
+            animation: fadeIn 0.3s ease forwards;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .hero {
+            text-align: center;
+            padding: 40px 20px 60px;
+            background: white;
+            border-radius: 32px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.06);
+            margin-bottom: 32px;
+        }
+        
+        .hero h1 {
+            font-size: 48px;
+            font-weight: 700;
+            line-height: 1.1;
+            margin-bottom: 16px;
+            color: #1E2937;
+        }
+        
+        .hero p {
+            font-size: 22px;
+            color: #64748B;
+            max-width: 520px;
+            margin: 0 auto 28px;
+        }
+        
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 16px 36px;
+            font-size: 20px;
+            font-weight: 700;
+            border: none;
+            border-radius: 9999px;
+            cursor: pointer;
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            text-decoration: none;
+            box-shadow: 0 6px 16px rgba(0,0,0,0.15);
+        }
+        
+        .btn-primary {
+            background: linear-gradient(90deg, #6366F1, #4F46E5);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 10px 25px rgba(99, 102, 241, 0.4);
+        }
+        
+        .btn-secondary {
+            background: white;
+            color: #1E2937;
+            border: 3px solid #E2E8F0;
+        }
+        
+        .btn-secondary:hover {
+            border-color: var(--primary);
+            color: var(--primary-dark);
+        }
+        
+        .level-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+            margin-top: 24px;
+        }
+        
+        .level-card {
+            background: white;
+            border-radius: 28px;
+            padding: 32px 24px;
+            text-align: center;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.07);
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0.0, 0.2, 1);
+            border: 4px solid transparent;
+        }
+        
+        .level-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.12);
+        }
+        
+        .level-card.level-1 { border-color: #A5F3FC; }
+        .level-card.level-2 { border-color: #BBF7D0; }
+        .level-card.level-3 { border-color: #FED7AA; }
+        
+        .level-card .emoji {
+            font-size: 64px;
+            margin-bottom: 16px;
+            display: block;
+        }
+        
+        .level-card h3 {
+            font-size: 26px;
+            margin-bottom: 8px;
+            color: #1E2937;
+        }
+        
+        .level-card p {
+            color: #64748B;
+            font-size: 16px;
+            line-height: 1.4;
+        }
+        
+        .subject-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 24px;
+            margin: 32px 0;
+        }
+        
+        .subject-card {
+            background: white;
+            border-radius: 24px;
+            padding: 28px;
+            text-align: center;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.06);
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            border: 5px solid;
+        }
+        
+        .subject-card:hover {
+            transform: scale(1.03);
+        }
+        
+        .subject-card.math { border-color: #6366F1; }
+        .subject-card.reading { border-color: #EC4899; }
+        
+        .subject-card .icon {
+            font-size: 56px;
+            margin-bottom: 12px;
+        }
+        
+        .subject-card h4 {
+            font-size: 24px;
+            margin-bottom: 8px;
+        }
+        
+        .quiz-container {
+            background: white;
+            border-radius: 28px;
+            padding: 32px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            max-width: 780px;
+            margin: 0 auto;
+        }
+        
+        .quiz-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+        }
+        
+        .progress-bar {
+            height: 12px;
+            background: #E2E8F0;
+            border-radius: 9999px;
+            overflow: hidden;
+            flex: 1;
+            margin: 0 20px;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #10B981, #34D399);
+            transition: width 0.4s ease;
+            border-radius: 9999px;
+        }
+        
+        .question-card {
+            background: #F8FAFC;
+            border-radius: 20px;
+            padding: 32px;
+            margin-bottom: 24px;
+            border: 3px solid #E2E8F0;
+        }
+        
+        .question-text {
+            font-size: 26px;
+            font-weight: 600;
+            line-height: 1.3;
+            margin-bottom: 28px;
+            color: #1E2937;
+        }
+        
+        .options-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 16px;
+        }
+        
+        .option-btn {
+            background: white;
+            border: 3px solid #CBD5E1;
+            border-radius: 18px;
+            padding: 20px 24px;
+            font-size: 20px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-align: left;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+        
+        .option-btn:hover {
+            border-color: var(--primary);
+            transform: translateX(4px);
+            box-shadow: 0 4px 12px rgba(99,102,241,0.15);
+        }
+        
+        .option-btn.correct {
+            background: #D1FAE5;
+            border-color: #10B981;
+            color: #065F46;
+        }
+        
+        .option-btn.incorrect {
+            background: #FEE2E2;
+            border-color: #EF4444;
+            color: #991B1B;
+        }
+        
+        .option-btn.disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+        }
+        
+        .feedback {
+            margin-top: 20px;
+            padding: 16px 24px;
+            border-radius: 16px;
+            font-size: 18px;
+            font-weight: 600;
+        }
+        
+        .feedback.correct {
+            background: #D1FAE5;
+            color: #065F46;
+        }
+        
+        .feedback.incorrect {
+            background: #FEE2E2;
+            color: #991B1B;
+        }
+        
+        .game-card {
+            background: white;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+        }
+        
+        .game-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.12);
+        }
+        
+        .game-card-header {
+            padding: 20px;
+            text-align: center;
+            font-size: 18px;
+            font-weight: 700;
+        }
+        
+        .game-card.math { background: linear-gradient(135deg, #6366F1, #4F46E5); color: white; }
+        .game-card.reading { background: linear-gradient(135deg, #EC4899, #DB2777); color: white; }
+        
+        .modal {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.75);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 200;
+            padding: 20px;
+        }
+        
+        .modal.active {
+            display: flex;
+        }
+        
+        .modal-content {
+            background: white;
+            border-radius: 28px;
+            width: 100%;
+            max-width: 620px;
+            max-height: 92vh;
+            overflow: hidden;
+            box-shadow: 0 25px 60px rgba(0,0,0,0.25);
+            position: relative;
+        }
+        
+        .modal-header {
+            padding: 20px 28px;
+            background: #F8FAFC;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 2px solid #E2E8F0;
+        }
+        
+        .modal-header h3 {
+            font-size: 24px;
+            font-weight: 700;
+        }
+        
+        .close-btn {
+            background: #F1F5F9;
+            border: none;
+            width: 44px;
+            height: 44px;
+            border-radius: 9999px;
+            font-size: 24px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.2s;
+        }
+        
+        .close-btn:hover {
+            background: #E2E8F0;
+        }
+        
+        .modal-body {
+            padding: 28px;
+        }
+        
+        .tic-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            max-width: 360px;
+            margin: 0 auto;
+        }
+        
+        .tic-cell {
+            aspect-ratio: 1;
+            background: #F8FAFC;
+            border: 4px solid #CBD5E1;
+            border-radius: 16px;
+            font-size: 52px;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.15s;
+            color: #1E2937;
+        }
+        
+        .tic-cell:hover {
+            background: #E0F2FE;
+            transform: scale(1.04);
+        }
+        
+        .tic-cell.x { color: #6366F1; }
+        .tic-cell.o { color: #EC4899; }
+        
+        .snake-container {
+            text-align: center;
+        }
+        
+        #snake-canvas {
+            border: 6px solid #1E2937;
+            border-radius: 16px;
+            background: #0F172A;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+        
+        .dpad {
+            display: grid;
+            grid-template-columns: repeat(3, 60px);
+            gap: 8px;
+            margin: 20px auto;
+            justify-content: center;
+            max-width: 200px;
+        }
+        
+        .dpad-btn {
+            width: 60px;
+            height: 60px;
+            background: #1E2937;
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 28px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.1s;
+        }
+        
+        .dpad-btn:active {
+            transform: scale(0.92);
+            background: #334155;
+        }
+        
+        .seabattle-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 8px;
+            max-width: 380px;
+            margin: 0 auto 20px;
+        }
+        
+        .sea-cell {
+            aspect-ratio: 1;
+            background: #BAE6FD;
+            border: 3px solid #0369A1;
+            border-radius: 10px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 26px;
+            font-weight: 700;
+            transition: all 0.15s;
+            user-select: none;
+        }
+        
+        .sea-cell:hover {
+            background: #7DD3FC;
+            transform: scale(1.05);
+        }
+        
+        .sea-cell.hit {
+            background: #FCA5A5;
+            border-color: #DC2626;
+            color: #991B1B;
+        }
+        
+        .sea-cell.miss {
+            background: #64748B;
+            border-color: #334155;
+            color: white;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 20px;
+        }
+        
+        .stat-card {
+            background: white;
+            padding: 24px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+        }
+        
+        .stat-value {
+            font-size: 42px;
+            font-weight: 800;
+            color: var(--primary-dark);
+            line-height: 1;
+        }
+        
+        .stat-label {
+            color: #64748B;
+            font-weight: 600;
+            margin-top: 8px;
+        }
+        
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: linear-gradient(90deg, #FBBF24, #F59E0B);
+            color: white;
+            padding: 8px 18px;
+            border-radius: 9999px;
+            font-weight: 700;
+            font-size: 15px;
+            margin: 6px;
+        }
+        
+        .confetti {
+            position: fixed;
+            z-index: 300;
+            pointer-events: none;
+            font-size: 22px;
+            animation: confetti-fall 2.8s linear forwards;
+        }
+        
+        @keyframes confetti-fall {
+            to {
+                transform: translateY(100vh) rotate(720deg);
+                opacity: 0;
+            }
+        }
+        
+        .fun-text {
+            font-size: 18px;
+            color: #475569;
+        }
+        
+        .section-title {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: #1E2937;
+        }
+        
+        .timer-display {
+            font-size: 52px;
+            font-weight: 800;
+            color: #10B981;
+            text-align: center;
+            margin: 12px 0;
+            font-family: 'Fredoka', monospace;
+        }
+    </style>
+</head>
+<body>
+    <!-- HEADER -->
+    <header class="header">
+        <div class="nav-container">
+            <a href="#" class="logo" onclick="showScreen('home')">
+                <span>🦉</span> 
+                <span>EduPlay</span> 
+                <span style="font-size:18px; font-weight:500; color:#64748B;">Kids</span>
+            </a>
+            
+            <div class="nav-buttons">
+                <button class="nav-btn" onclick="showScreen('home')" id="nav-home">
+                    🏠 Home
+                </button>
+                <button class="nav-btn" onclick="showScreen('learn')" id="nav-learn">
+                    📚 Learn
+                </button>
+                <button class="nav-btn" onclick="showScreen('play')" id="nav-play">
+                    🎮 Play
+                </button>
+                <button class="nav-btn" onclick="showScreen('progress')" id="nav-progress">
+                    📊 Progress
+                </button>
+            </div>
+            
+            <div onclick="showScreen('play')" class="playbank-badge" id="playbank-badge">
+                ⏱️ <span id="playbank-value">0</span> min
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        
+        <!-- HOME SCREEN -->
+        <div id="home-screen" class="screen active">
+            <div class="hero">
+                <div style="font-size: 72px; margin-bottom: 12px;">🦉✨</div>
+                <h1>Hi Super Learner!<br>Ready to grow &amp; play?</h1>
+                <p>Learn Math &amp; Reading • Earn play minutes • Unlock awesome games!</p>
+                
+                <button onclick="showScreen('learn')" class="btn btn-primary" style="font-size:22px; padding:18px 48px;">
+                    🚀 Start Learning
+                </button>
+                
+                <div style="margin-top: 32px; display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;">
+                    <div onclick="quickStartLevel(1)" class="level-card level-1" style="padding:16px 20px; max-width:160px; margin:0;">
+                        <div style="font-size:36px;">🌱</div>
+                        <div style="font-weight:700; font-size:15px;">Level 1</div>
+                        <div style="font-size:12px; color:#64748B;">K &amp; 1st Grade</div>
+                    </div>
+                    <div onclick="quickStartLevel(2)" class="level-card level-2" style="padding:16px 20px; max-width:160px; margin:0;">
+                        <div style="font-size:36px;">🌿</div>
+                        <div style="font-weight:700; font-size:15px;">Level 2</div>
+                        <div style="font-size:12px; color:#64748B;">2nd Grade</div>
+                    </div>
+                    <div onclick="quickStartLevel(3)" class="level-card level-3" style="padding:16px 20px; max-width:160px; margin:0;">
+                        <div style="font-size:36px;">🌳</div>
+                        <div style="font-weight:700; font-size:15px;">Level 3</div>
+                        <div style="font-size:12px; color:#64748B;">3rd Grade</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div style="text-align:center; margin-top:20px;">
+                <p class="fun-text">Every correct answer = <strong style="color:#10B981;">1 minute of playtime</strong> 🎉</p>
+            </div>
+        </div>
+        
+        <!-- LEARN SCREEN -->
+        <div id="learn-screen" class="screen">
+            <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:24px;">
+                <h2 class="section-title">📚 Learning Adventure</h2>
+                <button onclick="showScreen('home')" class="btn btn-secondary" style="padding:10px 22px; font-size:15px;">← Back</button>
+            </div>
+            
+            <!-- Level Selection -->
+            <div id="level-select">
+                <p style="font-size:19px; margin-bottom:16px; font-weight:600;">Choose your level:</p>
+                <div class="level-grid">
+                    <div onclick="selectLevel(1)" class="level-card level-1">
+                        <div class="emoji">🌱</div>
+                        <h3>Level 1 • Sprouts</h3>
+                        <p>Kindergarten &amp; 1st Grade<br>Counting, letters, shapes &amp; more!</p>
+                    </div>
+                    <div onclick="selectLevel(2)" class="level-card level-2">
+                        <div class="emoji">🌿</div>
+                        <h3>Level 2 • Explorers</h3>
+                        <p>2nd Grade<br>Addition, stories, time &amp; patterns!</p>
+                    </div>
+                    <div onclick="selectLevel(3)" class="level-card level-3">
+                        <div class="emoji">🌳</div>
+                        <h3>Level 3 • Adventurers</h3>
+                        <p>3rd Grade<br>Multiplication, reading &amp; fractions!</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Subject Selection (hidden until level chosen) -->
+            <div id="subject-select" style="display:none; margin-top:32px;">
+                <div style="display:flex; align-items:center; gap:12px; margin-bottom:16px;">
+                    <button onclick="backToLevelSelect()" class="btn btn-secondary" style="padding:8px 16px; font-size:14px;">← Change Level</button>
+                    <span id="selected-level-badge" style="background:#E0E7FF; color:#4338CA; padding:6px 16px; border-radius:9999px; font-weight:700; font-size:15px;"></span>
+                </div>
+                
+                <p style="font-size:19px; margin-bottom:16px; font-weight:600;">What do you want to practice today?</p>
+                
+                <div class="subject-grid">
+                    <div onclick="selectSubject('math')" class="subject-card math">
+                        <div class="icon">🔢</div>
+                        <h4>Math</h4>
+                        <p style="color:#64748B; font-size:15px;">Numbers, adding, patterns &amp; more</p>
+                    </div>
+                    <div onclick="selectSubject('english')" class="subject-card reading">
+                        <div class="icon">📖</div>
+                        <h4>Reading &amp; Words</h4>
+                        <p style="color:#64748B; font-size:15px;">Stories, letters, rhyming &amp; vocab</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Quiz Area -->
+            <div id="quiz-area" style="display:none; margin-top:24px;">
+                <div class="quiz-container">
+                    <div class="quiz-header">
+                        <div>
+                            <span id="quiz-level-subject" style="font-weight:700; color:#4338CA; font-size:15px;"></span>
+                        </div>
+                        <div style="display:flex; align-items:center; gap:12px;">
+                            <div style="font-weight:600; color:#64748B;">Question <span id="q-num">1</span>/5</div>
+                            <div class="progress-bar" style="width:120px;">
+                                <div id="progress-fill" class="progress-fill" style="width:20%"></div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div id="question-card" class="question-card">
+                        <div id="question-text" class="question-text"></div>
+                        
+                        <div id="options-container" class="options-grid"></div>
+                        
+                        <div id="feedback-area" style="display:none; margin-top:20px;"></div>
+                    </div>
+                    
+                    <div style="text-align:center;">
+                        <button id="next-btn" onclick="nextQuestion()" class="btn btn-primary" style="display:none; padding:14px 42px;">
+                            Next Question →
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- PLAY SCREEN -->
+        <div id="play-screen" class="screen">
+            <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:24px;">
+                <h2 class="section-title">🎮 Play Time!</h2>
+                <button onclick="showScreen('home')" class="btn btn-secondary" style="padding:10px 22px; font-size:15px;">← Back</button>
+            </div>
+            
+            <div style="background:white; border-radius:24px; padding:28px; box-shadow:0 8px 25px rgba(0,0,0,0.07); margin-bottom:32px;">
+                <div style="display:flex; align-items:center; gap:16px; flex-wrap:wrap;">
+                    <div>
+                        <div style="font-size:15px; color:#64748B; font-weight:600;">YOUR EARNED PLAY BANK</div>
+                        <div style="font-size:42px; font-weight:800; color:#10B981; line-height:1;" id="playbank-big">0 <span style="font-size:22px;">minutes</span></div>
+                    </div>
+                    
+                    <div style="flex:1; min-width:220px;">
+                        <p style="color:#475569; font-size:15px; margin-bottom:12px;">Start a timed play session using your earned minutes!</p>
+                        
+                        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                            <button onclick="startPlaySession(5)" class="btn" style="background:#10B981; color:white; padding:10px 20px; font-size:15px;">5 min session</button>
+                            <button onclick="startPlaySession(10)" class="btn" style="background:#10B981; color:white; padding:10px 20px; font-size:15px;">10 min session</button>
+                            <button onclick="startPlaySession(15)" class="btn" style="background:#10B981; color:white; padding:10px 20px; font-size:15px;">15 min session</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Session Timer -->
+                <div id="session-timer-area" style="display:none; margin-top:24px; padding-top:20px; border-top:2px solid #E2E8F0;">
+                    <div style="display:flex; align-items:center; justify-content:space-between;">
+                        <div>
+                            <span style="font-weight:700; color:#10B981;">🎉 PLAY SESSION ACTIVE</span>
+                        </div>
+                        <button onclick="endPlaySession()" class="btn btn-secondary" style="padding:8px 18px; font-size:14px;">End Session Early</button>
+                    </div>
+                    <div class="timer-display" id="session-timer">10:00</div>
+                    <p style="text-align:center; color:#64748B; font-size:14px;">Play any games below while the timer runs!</p>
+                </div>
+            </div>
+            
+            <h3 style="margin-bottom:16px; font-size:22px; font-weight:700;">Choose a Game to Play</h3>
+            
+            <div class="level-grid">
+                <!-- Tic Tac Toe -->
+                <div onclick="launchTicTacToe()" class="game-card">
+                    <div style="background: linear-gradient(135deg, #6366F1, #4F46E5); padding:24px; text-align:center; color:white;">
+                        <div style="font-size:52px; margin-bottom:8px;">❌⭕</div>
+                        <h4 style="font-size:22px; margin:0;">Tic Tac Toe</h4>
+                        <p style="opacity:0.9; font-size:14px; margin-top:4px;">Beat the computer!</p>
+                    </div>
+                    <div style="padding:16px 20px; font-size:14px; color:#64748B; text-align:center;">
+                        Classic 3×3 strategy game
+                    </div>
+                </div>
+                
+                <!-- Snake -->
+                <div onclick="launchSnake()" class="game-card">
+                    <div style="background: linear-gradient(135deg, #10B981, #059669); padding:24px; text-align:center; color:white;">
+                        <div style="font-size:52px; margin-bottom:8px;">🐍</div>
+                        <h4 style="font-size:22px; margin:0;">Classic Snake</h4>
+                        <p style="opacity:0.9; font-size:14px; margin-top:4px;">Google Snake style</p>
+                    </div>
+                    <div style="padding:16px 20px; font-size:14px; color:#64748B; text-align:center;">
+                        Eat apples • Grow long • Avoid walls!
+                    </div>
+                </div>
+                
+                <!-- Sea Battle -->
+                <div onclick="launchSeaBattle()" class="game-card">
+                    <div style="background: linear-gradient(135deg, #0EA5E9, #0284C8); padding:24px; text-align:center; color:white;">
+                        <div style="font-size:52px; margin-bottom:8px;">🚢⚓</div>
+                        <h4 style="font-size:22px; margin:0;">Sea Battle</h4>
+                        <p style="opacity:0.9; font-size:14px; margin-top:4px;">Sink the hidden ships!</p>
+                    </div>
+                    <div style="padding:16px 20px; font-size:14px; color:#64748B; text-align:center;">
+                        Find &amp; destroy enemy ships
+                    </div>
+                </div>
+            </div>
+            
+            <p style="text-align:center; margin-top:24px; color:#64748B; font-size:14px;">
+                💡 Tip: The more you learn, the more playtime you earn!
+            </p>
+        </div>
+        
+        <!-- PROGRESS SCREEN -->
+        <div id="progress-screen" class="screen">
+            <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:24px;">
+                <h2 class="section-title">📊 My Progress</h2>
+                <button onclick="showScreen('home')" class="btn btn-secondary" style="padding:10px 22px; font-size:15px;">← Back</button>
+            </div>
+            
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-value" id="stat-minutes">0</div>
+                    <div class="stat-label">Minutes Earned</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="stat-correct">0</div>
+                    <div class="stat-label">Correct Answers</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="stat-quizzes">0</div>
+                    <div class="stat-label">Quizzes Completed</div>
+                </div>
+            </div>
+            
+            <div style="margin-top:32px; background:white; border-radius:24px; padding:28px; box-shadow:0 6px 18px rgba(0,0,0,0.06);">
+                <h3 style="margin-bottom:16px; font-size:20px;">🏆 Badges Earned</h3>
+                <div id="badges-container" style="min-height:60px;"></div>
+                
+                <div style="margin-top:24px; padding-top:20px; border-top:2px dashed #CBD5E1;">
+                    <button onclick="resetProgress()" class="btn btn-secondary" style="background:#FEE2E2; color:#991B1B; border-color:#FECACA; padding:10px 24px; font-size:15px;">
+                        🔄 Reset All Progress (for testing)
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+    </div>
+    
+    <!-- TIC TAC TOE MODAL -->
+    <div id="tic-modal" class="modal">
+        <div class="modal-content" style="max-width:480px;">
+            <div class="modal-header">
+                <h3>❌⭕ Tic Tac Toe</h3>
+                <button onclick="closeModal('tic-modal')" class="close-btn">×</button>
+            </div>
+            <div class="modal-body" style="padding:28px 32px 32px;">
+                <div style="text-align:center; margin-bottom:16px;">
+                    <span style="background:#E0E7FF; color:#4338CA; padding:4px 14px; border-radius:9999px; font-size:13px; font-weight:700;">You = X &nbsp;•&nbsp; Computer = O</span>
+                </div>
+                
+                <div id="tic-board" class="tic-grid"></div>
+                
+                <div id="tic-status" style="text-align:center; margin-top:20px; font-size:18px; font-weight:600; min-height:28px;"></div>
+                
+                <div style="text-align:center; margin-top:16px;">
+                    <button onclick="resetTicTacToe()" class="btn btn-primary" style="padding:12px 32px; font-size:16px;">🔄 New Game</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- SNAKE MODAL -->
+    <div id="snake-modal" class="modal">
+        <div class="modal-content" style="max-width:520px;">
+            <div class="modal-header">
+                <h3>🐍 Classic Snake</h3>
+                <button onclick="closeSnakeModal()" class="close-btn">×</button>
+            </div>
+            <div class="modal-body snake-container">
+                <div style="margin-bottom:12px; display:flex; justify-content:space-between; align-items:center; padding:0 12px;">
+                    <div><span style="font-weight:700;">Score:</span> <span id="snake-score" style="font-size:22px; font-weight:800; color:#10B981;">0</span></div>
+                    <button onclick="toggleSnakePause()" id="snake-pause-btn" class="btn btn-secondary" style="padding:6px 16px; font-size:13px;">Pause</button>
+                </div>
+                
+                <canvas id="snake-canvas" width="400" height="400"></canvas>
+                
+                <div class="dpad">
+                    <div></div>
+                    <button onclick="changeSnakeDirection(0, -1)" class="dpad-btn">↑</button>
+                    <div></div>
+                    
+                    <button onclick="changeSnakeDirection(-1, 0)" class="dpad-btn">←</button>
+                    <button onclick="changeSnakeDirection(0, 1)" class="dpad-btn">↓</button>
+                    <button onclick="changeSnakeDirection(1, 0)" class="dpad-btn">→</button>
+                </div>
+                
+                <p style="font-size:13px; color:#64748B; text-align:center;">Use arrow keys or tap the buttons • Eat the red apples!</p>
+            </div>
+        </div>
+    </div>
+    
+    <!-- SEA BATTLE MODAL -->
+    <div id="seabattle-modal" class="modal">
+        <div class="modal-content" style="max-width:460px;">
+            <div class="modal-header">
+                <h3>🚢 Sea Battle</h3>
+                <button onclick="closeSeaBattleModal()" class="close-btn">×</button>
+            </div>
+            <div class="modal-body">
+                <div style="text-align:center; margin-bottom:12px;">
+                    <span id="sea-status" style="font-weight:600; color:#0369A1;">Find all 3 hidden ships! • Shots left: <span id="sea-shots">12</span></span>
+                </div>
+                
+                <div id="sea-grid" class="seabattle-grid"></div>
+                
+                <div style="text-align:center; margin-top:12px;">
+                    <button onclick="resetSeaBattle()" class="btn btn-primary" style="padding:10px 28px; font-size:15px;">🔄 New Game</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // ==================== STATE & DATA ====================
+        let currentScreen = 'home';
+        let selectedLevel = null;
+        let selectedSubject = null;
+        let currentQuestions = [];
+        let currentQIndex = 0;
+        let score = 0;
+        let playMinutes = parseInt(localStorage.getItem('playMinutes')) || 12; // start with a few for demo fun
+        let stats = JSON.parse(localStorage.getItem('stats')) || {
+            totalCorrect: 8,
+            quizzesDone: 3,
+            badges: ['First Steps 🌱']
+        };
+        
+        let sessionTimerInterval = null;
+        let sessionTimeLeft = 0;
+        
+        // Question Bank - carefully crafted for each level
+        const questionBank = {
+            1: {
+                math: [
+                    {
+                        question: "🍎🍎🍎 How many apples?",
+                        options: ["2 apples", "3 apples", "4 apples", "5 apples"],
+                        correct: 1,
+                        explanation: "Count them: one, two, three! There are 3 apples. Great job counting! 🍎"
+                    },
+                    {
+                        question: "What is 1 + 2?",
+                        options: ["2", "3", "4", "1"],
+                        correct: 1,
+                        explanation: "One plus two makes three! You're a math star! ⭐"
+                    },
+                    {
+                        question: "Which number is bigger? 5 or 2?",
+                        options: ["5 is bigger", "2 is bigger", "They are the same", "I don't know"],
+                        correct: 0,
+                        explanation: "5 is bigger than 2! You know your numbers well! 🌟"
+                    },
+                    {
+                        question: "A circle has how many sides?",
+                        options: ["0 sides", "3 sides", "4 sides", "6 sides"],
+                        correct: 0,
+                        explanation: "A circle is round and has 0 straight sides. Nice shape knowledge! 🔵"
+                    },
+                    {
+                        question: "🍎🍌🍎 What comes next in the pattern?",
+                        options: ["🍎", "🍌", "🍉", "🍇"],
+                        correct: 1,
+                        explanation: "The pattern is apple, banana, apple... so next is banana! 🍌"
+                    },
+                    {
+                        question: "2 + 2 = ?",
+                        options: ["3", "4", "5", "2"],
+                        correct: 1,
+                        explanation: "Two plus two equals four. You're getting so good at adding! 🧮"
+                    }
+                ],
+                english: [
+                    {
+                        question: "Which word starts with the letter B?",
+                        options: ["Apple", "Ball", "Cat", "Dog"],
+                        correct: 1,
+                        explanation: "Ball starts with B! B-B-Ball. Awesome letter sound! 🔤"
+                    },
+                    {
+                        question: "What rhymes with 'cat'?",
+                        options: ["Dog", "Hat", "Sun", "Tree"],
+                        correct: 1,
+                        explanation: "Cat and hat rhyme! They sound the same at the end. 🎩"
+                    },
+                    {
+                        question: "Hot is the opposite of...?",
+                        options: ["Warm", "Cold", "Happy", "Big"],
+                        correct: 1,
+                        explanation: "Hot and cold are opposites. Great thinking! ❄️"
+                    },
+                    {
+                        question: "Which picture shows a 'dog'?",
+                        options: ["🐱 Cat", "🐶 Dog", "🐰 Rabbit", "🐦 Bird"],
+                        correct: 1,
+                        explanation: "That's a dog! Woof woof! You know your animals! 🐶"
+                    },
+                    {
+                        question: "The first letter of 'Sun' is...?",
+                        options: ["S", "U", "N", "A"],
+                        correct: 0,
+                        explanation: "Sun starts with S! S-S-Sun. You're a reading superstar! ☀️"
+                    },
+                    {
+                        question: "What color is the sky usually?",
+                        options: ["Green", "Blue", "Red", "Yellow"],
+                        correct: 1,
+                        explanation: "The sky is blue! Beautiful observation! 🌤️"
+                    }
+                ]
+            },
+            2: {
+                math: [
+                    {
+                        question: "What is 7 + 5?",
+                        options: ["10", "11", "12", "13"],
+                        correct: 2,
+                        explanation: "7 + 5 = 12. Excellent adding! You're ready for bigger numbers! 🧮"
+                    },
+                    {
+                        question: "What is 15 - 6?",
+                        options: ["7", "8", "9", "10"],
+                        correct: 2,
+                        explanation: "15 minus 6 equals 9. Super subtraction skills! 👏"
+                    },
+                    {
+                        question: "How many tens are in 42?",
+                        options: ["2 tens", "4 tens", "6 tens", "42 tens"],
+                        correct: 1,
+                        explanation: "42 has 4 tens and 2 ones. You're understanding place value! 🏠"
+                    },
+                    {
+                        question: "If you have 3 dimes, how many cents?",
+                        options: ["20 cents", "25 cents", "30 cents", "35 cents"],
+                        correct: 2,
+                        explanation: "Each dime is 10 cents. 3 × 10 = 30 cents. Money master! 💰"
+                    },
+                    {
+                        question: "What time does the clock show if the big hand is on 12 and small on 3?",
+                        options: ["3:00", "12:03", "3:30", "12:30"],
+                        correct: 0,
+                        explanation: "Big hand on 12 and small on 3 means 3 o'clock. Great time telling! 🕒"
+                    },
+                    {
+                        question: "Which is correct? 8 + 4 = 12 or 8 + 4 = 13?",
+                        options: ["8 + 4 = 12", "8 + 4 = 13", "Both are wrong", "I need help"],
+                        correct: 0,
+                        explanation: "8 + 4 really does equal 12. You're checking your work like a pro! ✅"
+                    }
+                ],
+                english: [
+                    {
+                        question: "Read: 'The cat sat on the mat.' What happened first?",
+                        options: ["The cat sat", "The cat ran", "The mat flew", "Nothing happened"],
+                        correct: 0,
+                        explanation: "The cat sat on the mat first. Good reading comprehension! 📖"
+                    },
+                    {
+                        question: "Is 'run' a noun or a verb?",
+                        options: ["Noun (a thing)", "Verb (an action)", "Both", "Neither"],
+                        correct: 1,
+                        explanation: "Run is a verb — it's an action word! You move when you run! 🏃"
+                    },
+                    {
+                        question: "Which word is spelled correctly?",
+                        options: ["frend", "friend", "freind", "frind"],
+                        correct: 1,
+                        explanation: "Friend is spelled F-R-I-E-N-D. Nice spelling eye! ✏️"
+                    },
+                    {
+                        question: "What is the plural of 'cat'?",
+                        options: ["Cats", "Cat", "Cates", "Caties"],
+                        correct: 0,
+                        explanation: "More than one cat = cats. You added -s like a grammar champ! 🐱🐱"
+                    },
+                    {
+                        question: "Which sentence is correct?",
+                        options: ["i like dogs.", "I like dogs.", "I like Dogs.", "i Like dogs."],
+                        correct: 1,
+                        explanation: "Sentences start with a capital letter and end with a period. Perfect! 📝"
+                    },
+                    {
+                        question: "A story has a beginning, middle, and...?",
+                        options: ["Start", "End", "Middle again", "Title"],
+                        correct: 1,
+                        explanation: "Stories have a beginning, middle, and end. You're a story expert! 📚"
+                    }
+                ]
+            },
+            3: {
+                math: [
+                    {
+                        question: "What is 6 × 4?",
+                        options: ["20", "22", "24", "26"],
+                        correct: 2,
+                        explanation: "6 × 4 = 24. You're becoming a multiplication master! 🏆"
+                    },
+                    {
+                        question: "What is 36 ÷ 6?",
+                        options: ["5", "6", "7", "8"],
+                        correct: 1,
+                        explanation: "36 divided by 6 equals 6. Division is just reverse multiplication! 🔄"
+                    },
+                    {
+                        question: "Which fraction is bigger: 1/2 or 1/4?",
+                        options: ["1/2 is bigger", "1/4 is bigger", "They are equal", "Can't tell"],
+                        correct: 0,
+                        explanation: "1/2 is bigger than 1/4. Half a pizza is more than a quarter! 🍕"
+                    },
+                    {
+                        question: "A box has 8 apples. You eat 3 and buy 5 more. How many now?",
+                        options: ["8", "9", "10", "11"],
+                        correct: 2,
+                        explanation: "8 - 3 = 5, then 5 + 5 = 10. Two-step word problem solved! 🧠"
+                    },
+                    {
+                        question: "What is 9 × 3?",
+                        options: ["24", "25", "26", "27"],
+                        correct: 3,
+                        explanation: "9 × 3 = 27. Keep practicing those times tables — you're awesome! ⭐"
+                    },
+                    {
+                        question: "If a pizza is cut into 8 equal slices and you take 2, what fraction did you take?",
+                        options: ["1/8", "2/8", "1/4", "Both 2/8 and 1/4"],
+                        correct: 3,
+                        explanation: "2/8 is the same as 1/4. You're understanding fractions like a pro! 🍕"
+                    }
+                ],
+                english: [
+                    {
+                        question: "Read the story: 'Mia found a lost puppy. She took it home and gave it water.' What can you infer?",
+                        options: ["Mia is mean", "Mia is kind and helpful", "The puppy was not lost", "Mia has many pets"],
+                        correct: 1,
+                        explanation: "Mia helped the puppy — she is kind! Great inference skill! 💡"
+                    },
+                    {
+                        question: "What is a synonym for 'happy'?",
+                        options: ["Sad", "Joyful", "Angry", "Tired"],
+                        correct: 1,
+                        explanation: "Joyful means the same as happy. Vocabulary superstar! 😊"
+                    },
+                    {
+                        question: "Which sentence uses correct punctuation?",
+                        options: ["Where is my book", "Where is my book?", "where is my book?", "Where is my book!"],
+                        correct: 1,
+                        explanation: "Questions end with a question mark. You're a punctuation pro! ❓"
+                    },
+                    {
+                        question: "The main character in a story is called the...?",
+                        options: ["Setting", "Plot", "Protagonist", "Author"],
+                        correct: 2,
+                        explanation: "The protagonist is the main character. Story structure master! 📖"
+                    },
+                    {
+                        question: "Fix this sentence: 'the dog ran fast'",
+                        options: ["The dog ran fast.", "the dog ran fast.", "The dog ran fast", "THE DOG RAN FAST."],
+                        correct: 0,
+                        explanation: "Capital letter at start + period at end. Grammar champion! 🏅"
+                    },
+                    {
+                        question: "What does the prefix 'un' mean in 'unhappy'?",
+                        options: ["Very", "Not", "Again", "Before"],
+                        correct: 1,
+                        explanation: "Un- means 'not'. Unhappy = not happy. Prefix detective! 🕵️"
+                    }
+                ]
+            }
+        };
+        
+        // ==================== UTILITY FUNCTIONS ====================
+        function updatePlayBankUI() {
+            const valueEl = document.getElementById('playbank-value');
+            const bigEl = document.getElementById('playbank-big');
+            if (valueEl) valueEl.textContent = playMinutes;
+            if (bigEl) bigEl.innerHTML = `${playMinutes} <span style="font-size:22px;">minutes</span>`;
+            
+            // Also update progress screen if visible
+            const statMin = document.getElementById('stat-minutes');
+            if (statMin) statMin.textContent = playMinutes;
+        }
+        
+        function saveState() {
+            localStorage.setItem('playMinutes', playMinutes);
+            localStorage.setItem('stats', JSON.stringify(stats));
+        }
+        
+        function updateStatsUI() {
+            const correctEl = document.getElementById('stat-correct');
+            const quizzesEl = document.getElementById('stat-quizzes');
+            if (correctEl) correctEl.textContent = stats.totalCorrect;
+            if (quizzesEl) quizzesEl.textContent = stats.quizzesDone;
+            
+            // Badges
+            const container = document.getElementById('badges-container');
+            if (container) {
+                container.innerHTML = '';
+                if (stats.badges && stats.badges.length > 0) {
+                    stats.badges.forEach(badge => {
+                        const span = document.createElement('span');
+                        span.className = 'badge';
+                        span.innerHTML = badge;
+                        container.appendChild(span);
+                    });
+                } else {
+                    container.innerHTML = '<span style="color:#94A3B8; font-style:italic;">Complete quizzes to earn badges!</span>';
+                }
+            }
+        }
+        
+        function createConfetti(count = 60) {
+            const colors = ['#6366F1', '#10B981', '#FBBF24', '#EC4899', '#0EA5E9'];
+            const emojis = ['⭐', '🌟', '🎉', '✨', '🦉', '🍎', '🎈'];
+            
+            for (let i = 0; i < count; i++) {
+                const conf = document.createElement('div');
+                conf.className = 'confetti';
+                conf.style.left = Math.random() * 100 + 'vw';
+                conf.style.top = '-20px';
+                conf.style.animationDuration = (Math.random() * 1.5 + 2.2) + 's';
+                conf.style.zIndex = '300';
+                
+                if (Math.random() > 0.5) {
+                    conf.innerHTML = emojis[Math.floor(Math.random() * emojis.length)];
+                    conf.style.fontSize = (Math.random() * 14 + 18) + 'px';
+                } else {
+                    conf.style.width = '12px';
+                    conf.style.height = '12px';
+                    conf.style.background = colors[Math.floor(Math.random() * colors.length)];
+                    conf.style.borderRadius = Math.random() > 0.5 ? '50%' : '4px';
+                }
+                
+                document.body.appendChild(conf);
+                
+                setTimeout(() => {
+                    if (conf.parentNode) conf.parentNode.removeChild(conf);
+                }, 4500);
+            }
+        }
+        
+        function showScreen(screenName) {
+            // Hide all screens
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+            
+            // Show target
+            const target = document.getElementById(screenName + '-screen');
+            if (target) target.classList.add('active');
+            
+            currentScreen = screenName;
+            
+            // Update nav active states
+            document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
+            const navBtn = document.getElementById('nav-' + screenName);
+            if (navBtn) navBtn.classList.add('active');
+            
+            // Special actions per screen
+            if (screenName === 'progress') {
+                updateStatsUI();
+            }
+            if (screenName === 'play') {
+                updatePlayBankUI();
+            }
+        }
+        
+        function updateNavActive() {
+            document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
+            const navBtn = document.getElementById('nav-' + currentScreen);
+            if (navBtn) navBtn.classList.add('active');
+        }
+        
+        // ==================== LEARN / QUIZ FLOW ====================
+        function selectLevel(level) {
+            selectedLevel = level;
+            document.getElementById('level-select').style.display = 'none';
+            document.getElementById('subject-select').style.display = 'block';
+            
+            const badge = document.getElementById('selected-level-badge');
+            const levelNames = {
+                1: '🌱 Level 1 • Sprouts (K-1st)',
+                2: '🌿 Level 2 • Explorers (2nd)',
+                3: '🌳 Level 3 • Adventurers (3rd)'
+            };
+            badge.textContent = levelNames[level];
+            badge.style.background = level === 1 ? '#CFFAFE' : level === 2 ? '#D1FAE5' : '#FED7AA';
+            badge.style.color = level === 1 ? '#164E63' : level === 2 ? '#065F46' : '#9A3412';
+        }
+        
+        function backToLevelSelect() {
+            document.getElementById('subject-select').style.display = 'none';
+            document.getElementById('level-select').style.display = 'block';
+            document.getElementById('quiz-area').style.display = 'none';
+            selectedLevel = null;
+            selectedSubject = null;
+        }
+        
+        function selectSubject(subject) {
+            selectedSubject = subject;
+            document.getElementById('subject-select').style.display = 'none';
+            startQuiz(selectedLevel, subject);
+        }
+        
+        function quickStartLevel(level) {
+            selectedLevel = level;
+            showScreen('learn');
+            // Directly show subject select
+            document.getElementById('level-select').style.display = 'none';
+            document.getElementById('subject-select').style.display = 'block';
+            
+            const badge = document.getElementById('selected-level-badge');
+            const levelNames = {
+                1: '🌱 Level 1 • Sprouts (K-1st)',
+                2: '🌿 Level 2 • Explorers (2nd)',
+                3: '🌳 Level 3 • Adventurers (3rd)'
+            };
+            badge.textContent = levelNames[level];
+            badge.style.background = level === 1 ? '#CFFAFE' : level === 2 ? '#D1FAE5' : '#FED7AA';
+            badge.style.color = level === 1 ? '#164E63' : level === 2 ? '#065F46' : '#9A3412';
+        }
+        
+        function startQuiz(level, subject) {
+            const pool = questionBank[level][subject];
+            if (!pool || pool.length === 0) {
+                alert("Sorry, questions coming soon for this level!");
+                return;
+            }
+            
+            // Shuffle and pick 5
+            currentQuestions = [...pool].sort(() => Math.random() - 0.5).slice(0, 5);
+            currentQIndex = 0;
+            score = 0;
+            
+            document.getElementById('quiz-area').style.display = 'block';
+            document.getElementById('level-select').style.display = 'none';
+            document.getElementById('subject-select').style.display = 'none';
+            
+            const subjectLabel = subject === 'math' ? '🔢 Math' : '📖 Reading';
+            document.getElementById('quiz-level-subject').innerHTML = `Level ${level} • ${subjectLabel}`;
+            
+            renderQuestion();
+        }
+        
+        function renderQuestion() {
+            const q = currentQuestions[currentQIndex];
+            const qText = document.getElementById('question-text');
+            const optionsContainer = document.getElementById('options-container');
+            const feedback = document.getElementById('feedback-area');
+            const nextBtn = document.getElementById('next-btn');
+            
+            qText.innerHTML = q.question;
+            optionsContainer.innerHTML = '';
+            feedback.style.display = 'none';
+            nextBtn.style.display = 'none';
+            
+            // Update progress
+            document.getElementById('q-num').textContent = currentQIndex + 1;
+            const progress = ((currentQIndex) / currentQuestions.length) * 100;
+            document.getElementById('progress-fill').style.width = progress + '%';
+            
+            // Create option buttons
+            q.options.forEach((option, index) => {
+                const btn = document.createElement('button');
+                btn.className = 'option-btn';
+                btn.innerHTML = `<span style="flex:1;">${option}</span>`;
+                
+                btn.onclick = () => checkAnswer(index, btn, q);
+                
+                optionsContainer.appendChild(btn);
+            });
+        }
+        
+        function checkAnswer(selectedIndex, btnElement, question) {
+            const optionsContainer = document.getElementById('options-container');
+            const feedback = document.getElementById('feedback-area');
+            const nextBtn = document.getElementById('next-btn');
+            const allBtns = optionsContainer.querySelectorAll('.option-btn');
+            
+            // Disable all
+            allBtns.forEach(b => {
+                b.classList.add('disabled');
+                b.onclick = null;
+            });
+            
+            const isCorrect = selectedIndex === question.correct;
+            
+            if (isCorrect) {
+                btnElement.classList.add('correct');
+                feedback.className = 'feedback correct';
+                feedback.innerHTML = `✅ Correct! ${question.explanation}`;
+                score++;
+                playMinutes++;
+                stats.totalCorrect++;
+                createConfetti(35);
+                
+                // Fun random encouragement
+                const cheers = ["Awesome!", "Superstar!", "You got it!", "Brilliant!", "Way to go!"];
+                const cheer = cheers[Math.floor(Math.random() * cheers.length)];
+                setTimeout(() => {
+                    if (feedback) feedback.innerHTML = `✅ ${cheer} +1 minute earned! ${question.explanation}`;
+                }, 1200);
+            } else {
+                btnElement.classList.add('incorrect');
+                // Highlight correct one
+                allBtns[question.correct].classList.add('correct');
+                feedback.className = 'feedback incorrect';
+                feedback.innerHTML = `❌ Not quite. ${question.explanation}`;
+            }
+            
+            feedback.style.display = 'block';
+            nextBtn.style.display = 'inline-flex';
+            nextBtn.textContent = (currentQIndex === currentQuestions.length - 1) ? 'Finish Quiz 🎉' : 'Next Question →';
+            
+            updatePlayBankUI();
+            saveState();
+        }
+        
+        function nextQuestion() {
+            currentQIndex++;
+            
+            if (currentQIndex < currentQuestions.length) {
+                renderQuestion();
+            } else {
+                finishQuiz();
+            }
+        }
+        
+        function finishQuiz() {
+            const quizArea = document.getElementById('quiz-area');
+            const correctCount = score;
+            const total = currentQuestions.length;
+            
+            stats.quizzesDone++;
+            
+            // Unlock badges
+            if (stats.totalCorrect >= 10 && !stats.badges.includes('Quiz Whiz 🧠')) {
+                stats.badges.push('Quiz Whiz 🧠');
+            }
+            if (playMinutes >= 30 && !stats.badges.includes('Playtime Hero ⏱️')) {
+                stats.badges.push('Playtime Hero ⏱️');
+            }
+            if (correctCount === total && !stats.badges.includes('Perfect Score! 🌟')) {
+                stats.badges.push('Perfect Score! 🌟');
+            }
+            
+            saveState();
+            updatePlayBankUI();
+            
+            quizArea.innerHTML = `
+                <div class="quiz-container" style="text-align:center; padding:40px 30px;">
+                    <div style="font-size:64px; margin-bottom:16px;">${correctCount === total ? '🏆' : correctCount >= 4 ? '🌟' : '🎉'}</div>
+                    <h2 style="font-size:32px; margin-bottom:12px;">Quiz Complete!</h2>
+                    <p style="font-size:22px; color:#1E2937; margin-bottom:8px;">You got <strong style="color:#10B981;">${correctCount} out of ${total}</strong> correct!</p>
+                    
+                    <div style="margin:24px 0; padding:16px; background:#F0FDF4; border-radius:16px; display:inline-block;">
+                        <p style="font-size:20px; color:#166534; font-weight:700;">+${correctCount} minutes added to your Play Bank! ⏱️</p>
+                    </div>
+                    
+                    <div style="margin-top:28px; display:flex; gap:12px; justify-content:center; flex-wrap:wrap;">
+                        <button onclick="restartQuiz()" class="btn btn-primary" style="padding:14px 32px;">🔄 Try Another Quiz</button>
+                        <button onclick="goToPlayFromQuiz()" class="btn" style="background:#10B981; color:white; padding:14px 32px;">🎮 Go Play Games!</button>
+                    </div>
+                    
+                    <p style="margin-top:24px; color:#64748B; font-size:14px;">Keep practicing — you're getting smarter every day!</p>
+                </div>
+            `;
+            
+            createConfetti(80);
+        }
+        
+        function restartQuiz() {
+            // Reset quiz area and go back to subject select for same level
+            document.getElementById('quiz-area').style.display = 'none';
+            document.getElementById('subject-select').style.display = 'block';
+            // Re-render the learn screen state
+            showScreen('learn');
+        }
+        
+        function goToPlayFromQuiz() {
+            showScreen('play');
+            // Clean up quiz area for next time
+            setTimeout(() => {
+                const qa = document.getElementById('quiz-area');
+                if (qa) qa.style.display = 'none';
+                // Restore original quiz area structure if needed (simple reload for demo)
+                location.reload(); // easiest way to reset state cleanly after finishing
+            }, 800);
+        }
+        
+        // ==================== PLAY SESSION TIMER ====================
+        function startPlaySession(minutes) {
+            if (playMinutes < minutes) {
+                alert(`You need at least ${minutes} minutes in your Play Bank. Keep learning to earn more! 🌟`);
+                return;
+            }
+            
+            playMinutes -= minutes;
+            saveState();
+            updatePlayBankUI();
+            
+            sessionTimeLeft = minutes * 60; // seconds
+            const timerArea = document.getElementById('session-timer-area');
+            timerArea.style.display = 'block';
+            
+            updateSessionTimer();
+            
+            if (sessionTimerInterval) clearInterval(sessionTimerInterval);
+            
+            sessionTimerInterval = setInterval(() => {
+                sessionTimeLeft--;
+                updateSessionTimer();
+                
+                if (sessionTimeLeft <= 0) {
+                    endPlaySession(true);
+                }
+            }, 1000);
+        }
+        
+        function updateSessionTimer() {
+            const el = document.getElementById('session-timer');
+            if (!el) return;
+            
+            const min = Math.floor(sessionTimeLeft / 60);
+            const sec = sessionTimeLeft % 60;
+            el.textContent = `${min}:${sec < 10 ? '0' + sec : sec}`;
+            
+            if (sessionTimeLeft <= 30 && sessionTimeLeft > 0) {
+                el.style.color = '#EF4444';
+            } else {
+                el.style.color = '#10B981';
+            }
+        }
+        
+        function endPlaySession(autoEnded = false) {
+            if (sessionTimerInterval) {
+                clearInterval(sessionTimerInterval);
+                sessionTimerInterval = null;
+            }
+            
+            const timerArea = document.getElementById('session-timer-area');
+            if (timerArea) timerArea.style.display = 'none';
+            
+            const msg = autoEnded ? 
+                "Your play session has ended! Great job playing. Go earn more time by learning! 🌟" :
+                "Session ended early. You can always start another one!";
+            
+            // Nice toast-like message
+            const toast = document.createElement('div');
+            toast.style.cssText = 'position:fixed; bottom:24px; left:50%; transform:translateX(-50%); background:#1E2937; color:white; padding:14px 28px; border-radius:9999px; font-weight:600; box-shadow:0 10px 25px rgba(0,0,0,0.2); z-index:300;';
+            toast.innerHTML = msg;
+            document.body.appendChild(toast);
+            
+            setTimeout(() => {
+                if (toast.parentNode) toast.parentNode.removeChild(toast);
+            }, 4200);
+        }
+        
+        // ==================== GAMES ====================
+        
+        // --- TIC TAC TOE ---
+        let ticBoard = Array(9).fill(null);
+        let ticCurrentPlayer = 'X';
+        let ticGameOver = false;
+        
+        function launchTicTacToe() {
+            const modal = document.getElementById('tic-modal');
+            modal.classList.add('active');
+            resetTicTacToe();
+        }
+        
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.remove('active');
+        }
+        
+        function resetTicTacToe() {
+            ticBoard = Array(9).fill(null);
+            ticCurrentPlayer = 'X';
+            ticGameOver = false;
+            
+            const boardEl = document.getElementById('tic-board');
+            boardEl.innerHTML = '';
+            
+            for (let i = 0; i < 9; i++) {
+                const cell = document.createElement('div');
+                cell.className = 'tic-cell';
+                cell.dataset.index = i;
+                cell.onclick = () => handleTicClick(i, cell);
+                boardEl.appendChild(cell);
+            }
+            
+            document.getElementById('tic-status').innerHTML = `Your turn (X) — click a square!`;
+        }
+        
+        function handleTicClick(index, cell) {
+            if (ticBoard[index] || ticGameOver || ticCurrentPlayer !== 'X') return;
+            
+            ticBoard[index] = 'X';
+            cell.innerHTML = 'X';
+            cell.classList.add('x');
+            
+            if (checkTicWin('X')) {
+                endTicGame('You win! 🎉 Great strategy!');
+                return;
+            }
+            
+            if (ticBoard.every(cell => cell !== null)) {
+                endTicGame("It's a tie! 🤝 Nice game!");
+                return;
+            }
+            
+            // Computer turn
+            ticCurrentPlayer = 'O';
+            document.getElementById('tic-status').innerHTML = `Computer's turn...`;
+            
+            setTimeout(() => {
+                if (!ticGameOver) computerTicMove();
+            }, 650);
+        }
+        
+        function computerTicMove() {
+            if (ticGameOver) return;
+            
+            // Simple AI: win if possible, block if possible, else random
+            let move = findBestTicMove('O') || findBestTicMove('X') || findRandomTicMove();
+            
+            if (move === null) return;
+            
+            ticBoard[move] = 'O';
+            
+            const cells = document.getElementById('tic-board').children;
+            cells[move].innerHTML = 'O';
+            cells[move].classList.add('o');
+            
+            if (checkTicWin('O')) {
+                endTicGame('Computer wins this time. Try again! 💪');
+                return;
+            }
+            
+            if (ticBoard.every(cell => cell !== null)) {
+                endTicGame("It's a tie! 🤝 Great game!");
+                return;
+            }
+            
+            ticCurrentPlayer = 'X';
+            document.getElementById('tic-status').innerHTML = `Your turn (X)`;
+        }
+        
+        function findBestTicMove(player) {
+            // Check for winning move
+            for (let i = 0; i < 9; i++) {
+                if (!ticBoard[i]) {
+                    ticBoard[i] = player;
+                    if (checkTicWin(player)) {
+                        ticBoard[i] = null;
+                        return i;
+                    }
+                    ticBoard[i] = null;
+                }
+            }
+            return null;
+        }
+        
+        function findRandomTicMove() {
+            const empty = [];
+            for (let i = 0; i < 9; i++) {
+                if (!ticBoard[i]) empty.push(i);
+            }
+            return empty.length > 0 ? empty[Math.floor(Math.random() * empty.length)] : null;
+        }
+        
+        function checkTicWin(player) {
+            const wins = [
+                [0,1,2], [3,4,5], [6,7,8],
+                [0,3,6], [1,4,7], [2,5,8],
+                [0,4,8], [2,4,6]
+            ];
+            
+            return wins.some(combo => 
+                combo.every(i => ticBoard[i] === player)
+            );
+        }
+        
+        function endTicGame(message) {
+            ticGameOver = true;
+            document.getElementById('tic-status').innerHTML = message;
+            
+            if (message.includes('You win')) {
+                createConfetti(50);
+                // Bonus minute for winning
+                playMinutes += 1;
+                saveState();
+                updatePlayBankUI();
+            }
+        }
+        
+        // --- SNAKE GAME ---
+        let snake = [];
+        let snakeFood = {};
+        let snakeDx = 1;
+        let snakeDy = 0;
+        let snakeInterval = null;
+        let snakeScore = 0;
+        let snakeRunning = false;
+        let snakePaused = false;
+        
+        function launchSnake() {
+            const modal = document.getElementById('snake-modal');
+            modal.classList.add('active');
+            initSnakeGame();
+        }
+        
+        function closeSnakeModal() {
+            const modal = document.getElementById('snake-modal');
+            modal.classList.remove('active');
+            clearInterval(snakeInterval);
+            snakeRunning = false;
+        }
+        
+        function initSnakeGame() {
+            const canvas = document.getElementById('snake-canvas');
+            const ctx = canvas.getContext('2d');
+            
+            // Reset state
+            snake = [{x: 10, y: 10}];
+            snakeFood = {x: 5, y: 8};
+            snakeDx = 1;
+            snakeDy = 0;
+            snakeScore = 0;
+            snakeRunning = true;
+            snakePaused = false;
+            
+            document.getElementById('snake-score').textContent = '0';
+            document.getElementById('snake-pause-btn').textContent = 'Pause';
+            
+            // Keyboard controls
+            document.onkeydown = function(e) {
+                if (!snakeRunning || snakePaused) return;
+                
+                if (e.key === 'ArrowUp' && snakeDy !== 1) { snakeDx = 0; snakeDy = -1; }
+                if (e.key === 'ArrowDown' && snakeDy !== -1) { snakeDx = 0; snakeDy = 1; }
+                if (e.key === 'ArrowLeft' && snakeDx !== 1) { snakeDx = -1; snakeDy = 0; }
+                if (e.key === 'ArrowRight' && snakeDx !== -1) { snakeDx = 1; snakeDy = 0; }
+            };
+            
+            // Draw initial
+            drawSnake(ctx);
+            
+            // Start game loop
+            if (snakeInterval) clearInterval(snakeInterval);
+            snakeInterval = setInterval(() => gameLoopSnake(ctx), 140);
+        }
+        
+        function gameLoopSnake(ctx) {
+            if (!snakeRunning || snakePaused) return;
+            
+            const canvas = ctx.canvas;
+            const gridSize = 20;
+            const tileCount = canvas.width / gridSize;
+            
+            // Move snake
+            const head = {x: snake[0].x + snakeDx, y: snake[0].y + snakeDy};
+            
+            // Wall collision
+            if (head.x < 0 || head.x >= tileCount || head.y < 0 || head.y >= tileCount) {
+                endSnakeGame(ctx, 'Oops! You hit the wall. 🧱');
+                return;
+            }
+            
+            // Self collision
+            for (let i = 0; i < snake.length; i++) {
+                if (snake[i].x === head.x && snake[i].y === head.y) {
+                    endSnakeGame(ctx, 'You ran into yourself! 🐍');
+                    return;
+                }
+            }
+            
+            snake.unshift(head);
+            
+            // Eat food?
+            let ate = false;
+            if (head.x === snakeFood.x && head.y === snakeFood.y) {
+                snakeScore++;
+                document.getElementById('snake-score').textContent = snakeScore;
+                placeSnakeFood(tileCount);
+                ate = true;
+                createConfetti(12);
+                
+                // Bonus play minute every 5 apples
+                if (snakeScore % 5 === 0) {
+                    playMinutes += 1;
+                    saveState();
+                    updatePlayBankUI();
+                }
+            }
+            
+            if (!ate) {
+                snake.pop();
+            }
+            
+            drawSnake(ctx);
+        }
+        
+        function drawSnake(ctx) {
+            const canvas = ctx.canvas;
+            const gridSize = 20;
+            
+            ctx.fillStyle = '#0F172A';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            
+            // Draw snake
+            ctx.fillStyle = '#10B981';
+            for (let i = 0; i < snake.length; i++) {
+                ctx.fillRect(snake[i].x * gridSize, snake[i].y * gridSize, gridSize - 2, gridSize - 2);
+                
+                // Head highlight
+                if (i === 0) {
+                    ctx.fillStyle = '#34D399';
+                    ctx.fillRect(snake[i].x * gridSize + 3, snake[i].y * gridSize + 3, gridSize - 8, gridSize - 8);
+                    ctx.fillStyle = '#10B981';
+                }
+            }
+            
+            // Draw food
+            ctx.fillStyle = '#EF4444';
+            ctx.fillRect(snakeFood.x * gridSize + 2, snakeFood.y * gridSize + 2, gridSize - 4, gridSize - 4);
+            ctx.fillStyle = '#F87171';
+            ctx.fillRect(snakeFood.x * gridSize + 6, snakeFood.y * gridSize + 6, 6, 6);
+        }
+        
+        function placeSnakeFood(tileCount) {
+            let newFood;
+            let valid = false;
+            
+            while (!valid) {
+                newFood = {
+                    x: Math.floor(Math.random() * tileCount),
+                    y: Math.floor(Math.random() * tileCount)
+                };
+                valid = true;
+                for (let segment of snake) {
+                    if (segment.x === newFood.x && segment.y === newFood.y) {
+                        valid = false;
+                        break;
+                    }
+                }
+            }
+            snakeFood = newFood;
+        }
+        
+        function changeSnakeDirection(newDx, newDy) {
+            if (!snakeRunning || snakePaused) return;
+            if (snakeDx === -newDx && snakeDy === -newDy) return; // prevent reverse
+            
+            snakeDx = newDx;
+            snakeDy = newDy;
+        }
+        
+        function toggleSnakePause() {
+            snakePaused = !snakePaused;
+            const btn = document.getElementById('snake-pause-btn');
+            btn.textContent = snakePaused ? 'Resume' : 'Pause';
+            
+            if (!snakePaused && snakeRunning) {
+                const canvas = document.getElementById('snake-canvas');
+                const ctx = canvas.getContext('2d');
+                // continue loop
+            }
+        }
+        
+        function endSnakeGame(ctx, message) {
+            snakeRunning = false;
+            clearInterval(snakeInterval);
+            
+            ctx.fillStyle = 'rgba(15, 23, 42, 0.85)';
+            ctx.fillRect(0, 60, ctx.canvas.width, 80);
+            
+            ctx.fillStyle = '#FBBF24';
+            ctx.font = 'bold 26px Fredoka, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText(message, ctx.canvas.width/2, 105);
+            
+            ctx.fillStyle = '#E0F2FE';
+            ctx.font = 'bold 18px Fredoka, sans-serif';
+            ctx.fillText(`Final Score: ${snakeScore} apples`, ctx.canvas.width/2, 130);
+            
+            setTimeout(() => {
+                if (confirm('Play again?')) {
+                    initSnakeGame();
+                }
+            }, 1200);
+        }
+        
+        // --- SEA BATTLE ---
+        let seaShips = [];
+        let seaHits = 0;
+        let seaShotsLeft = 12;
+        let seaGameOver = false;
+        
+        function launchSeaBattle() {
+            const modal = document.getElementById('seabattle-modal');
+            modal.classList.add('active');
+            resetSeaBattle();
+        }
+        
+        function closeSeaBattleModal() {
+            document.getElementById('seabattle-modal').classList.remove('active');
+        }
+        
+        function resetSeaBattle() {
+            const grid = document.getElementById('sea-grid');
+            grid.innerHTML = '';
+            seaShips = [];
+            seaHits = 0;
+            seaShotsLeft = 12;
+            seaGameOver = false;
+            
+            document.getElementById('sea-shots').textContent = seaShotsLeft;
+            document.getElementById('sea-status').innerHTML = `Find all 3 hidden ships! • Shots left: <span id="sea-shots">12</span>`;
+            
+            // Create 5x5 grid
+            for (let y = 0; y < 5; y++) {
+                for (let x = 0; x < 5; x++) {
+                    const cell = document.createElement('div');
+                    cell.className = 'sea-cell';
+                    cell.dataset.x = x;
+                    cell.dataset.y = y;
+                    cell.onclick = () => fireShot(x, y, cell);
+                    grid.appendChild(cell);
+                }
+            }
+            
+            // Place 3 ships randomly (length 2 or 3)
+            placeSeaShips();
+        }
+        
+        function placeSeaShips() {
+            const positions = [];
+            const shipLengths = [3, 2, 2];
+            
+            for (let len of shipLengths) {
+                let placed = false;
+                let attempts = 0;
+                
+                while (!placed && attempts < 50) {
+                    attempts++;
+                    const horizontal = Math.random() > 0.5;
+                    const startX = Math.floor(Math.random() * (5 - (horizontal ? len : 0)));
+                    const startY = Math.floor(Math.random() * (5 - (horizontal ? 0 : len)));
+                    
+                    let valid = true;
+                    const shipPos = [];
+                    
+                    for (let i = 0; i < len; i++) {
+                        const px = horizontal ? startX + i : startX;
+                        const py = horizontal ? startY : startY + i;
+                        
+                        // Check overlap with existing
+                        if (positions.some(p => p.x === px && p.y === py)) {
+                            valid = false;
+                            break;
+                        }
+                        shipPos.push({x: px, y: py});
+                    }
+                    
+                    if (valid) {
+                        positions.push(...shipPos);
+                        seaShips.push(shipPos);
+                        placed = true;
+                    }
+                }
+            }
+        }
+        
+        function fireShot(x, y, cell) {
+            if (seaGameOver || cell.classList.contains('hit') || cell.classList.contains('miss')) return;
+            
+            seaShotsLeft--;
+            document.getElementById('sea-shots').textContent = seaShotsLeft;
+            
+            // Check hit
+            let hit = false;
+            for (let ship of seaShips) {
+                if (ship.some(pos => pos.x === x && pos.y === y)) {
+                    hit = true;
+                    break;
+                }
+            }
+            
+            if (hit) {
+                cell.classList.add('hit');
+                cell.innerHTML = '💥';
+                seaHits++;
+                createConfetti(15);
+                
+                if (seaHits >= 7) { // total ship cells: 3+2+2=7
+                    endSeaBattle(true);
+                }
+            } else {
+                cell.classList.add('miss');
+                cell.innerHTML = '🌊';
+            }
+            
+            if (seaShotsLeft <= 0 && !seaGameOver) {
+                endSeaBattle(false);
+            }
+        }
+        
+        function endSeaBattle(won) {
+            seaGameOver = true;
+            const status = document.getElementById('sea-status');
+            
+            if (won) {
+                status.innerHTML = `🎉 YOU SANK THE FLEET! Amazing! ⚓`;
+                createConfetti(70);
+                // Reward
+                playMinutes += 3;
+                saveState();
+                updatePlayBankUI();
+                
+                setTimeout(() => {
+                    if (confirm('Play Sea Battle again?')) {
+                        resetSeaBattle();
+                    }
+                }, 1400);
+            } else {
+                status.innerHTML = `😢 Out of shots! The ships are still hiding. Try again!`;
+                setTimeout(() => {
+                    if (confirm('Try Sea Battle again?')) {
+                        resetSeaBattle();
+                    }
+                }, 1200);
+            }
+        }
+        
+        // ==================== PROGRESS & RESET ====================
+        function resetProgress() {
+            if (!confirm('Reset all progress? This cannot be undone.')) return;
+            
+            playMinutes = 5; // small starter amount
+            stats = {
+                totalCorrect: 0,
+                quizzesDone: 0,
+                badges: []
+            };
+            
+            saveState();
+            updatePlayBankUI();
+            updateStatsUI();
+            
+            // Refresh current screen
+            const current = currentScreen;
+            showScreen(current);
+            
+            alert('Progress has been reset. Start fresh! 🌱');
+        }
+        
+        // ==================== INITIALIZATION ====================
+        function initApp() {
+            // Set initial UI values
+            updatePlayBankUI();
+            updateStatsUI();
+            
+            // Make sure home is active
+            document.getElementById('home-screen').classList.add('active');
+            document.getElementById('nav-home').classList.add('active');
+            
+            // Keyboard support for modals (Escape to close)
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape') {
+                    document.querySelectorAll('.modal.active').forEach(m => m.classList.remove('active'));
+                    // Also end any running snake
+                    if (snakeRunning) {
+                        clearInterval(snakeInterval);
+                        snakeRunning = false;
+                    }
+                }
+            });
+            
+            // Bonus: Random fun fact or tip on home sometimes
+            console.log('%c[EduPlay Kids] App initialized successfully. Pure HTML/CSS/JS. Ready for kids!', 'color:#64748B');
+            
+            // Optional: Give a small welcome confetti on first load (demo only)
+            setTimeout(() => {
+                // Uncomment if you want welcome effect:
+                // createConfetti(25);
+            }, 1800);
+            
+            // Expose some debug helpers in console (for development)
+            window.EduPlayDebug = {
+                addMinutes: (n) => { playMinutes += n; saveState(); updatePlayBankUI(); },
+                resetAll: () => { localStorage.clear(); location.reload(); }
+            };
+        }
+        
+        // Boot the app
+        window.onload = initApp;
+    </script>
+</body>
+</html>
